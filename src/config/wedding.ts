@@ -26,7 +26,7 @@ export const wedding = {
     endereco: ["Av. Oliveira Paiva, 905 — Cidade dos Funcionários", "Fortaleza — CE, 60822-130"],
     quando: "29 de maio de 2027 · 20h00",
     nota: "Pedimos que cheguem com 30 minutos de antecedência.",
-    desenho: "/img/igreja.png",
+    desenho: "/img/igreja.webp",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Nossa+Senhora+da+Gl%C3%B3ria+Av.+Oliveira+Paiva+905+Fortaleza",
     wazeUrl: "https://waze.com/ul?q=Av.%20Oliveira%20Paiva%2C%20905%2C%20Fortaleza&navigate=yes",
   },
