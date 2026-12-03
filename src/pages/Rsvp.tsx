@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { wedding as w } from "../config/wedding";
-import { Reveal } from "../components/ui";
+import { Reveal, Title } from "../components/ui";
 import { saveRsvp } from "../lib/supabase";
 
 const MAX_ACOMP = 4;
@@ -50,9 +50,9 @@ export default function RsvpSection() {
   }
 
   return (
-    <section id="confirmacao" className="sec dark tex-dark">
+    <section id="confirmacao" className="sec dark tex-dark torn">
       <Reveal className="wrap narrow">
-        <h2 className="title">Confirmação</h2>
+        <Title>Confirmação</Title>
         {status === "done" ? (
           <>
             <p className="script" style={{ fontSize: "2.8rem" }}>{vai ? "Até lá!" : "Sentiremos sua falta"}</p>

@@ -19,7 +19,15 @@ export const wedding = {
     { titulo: "O pedido", texto: "Entre lágrimas e risadas, o sim que deu início à contagem regressiva." },
     { titulo: "29 . 05 . 2027", texto: "O dia em que dizemos sim para sempre, cercados por quem amamos." },
   ],
-  galeria: ["/img/galeria-1.jpg", "/img/galeria-2.jpg", "/img/galeria-3.jpg", "/img/galeria-4.jpg", "/img/galeria-5.jpg"],
+  // Polaroids: legenda opcional (em caligrafia) abaixo de cada foto. Deixe "" para não mostrar.
+  galeria: [
+    { src: "/img/galeria-1.jpg", legenda: "" },
+    { src: "/img/galeria-2.jpg", legenda: "" },
+    { src: "/img/galeria-3.jpg", legenda: "" },
+    { src: "/img/galeria-4.jpg", legenda: "" },
+    { src: "/img/galeria-5.jpg", legenda: "" },
+  ],
+  fotoFinal: "/img/galeria-5.jpg",
 
   cerimonia: {
     local: "Paróquia Nossa Senhora da Glória",

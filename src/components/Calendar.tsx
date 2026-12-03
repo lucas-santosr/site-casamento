@@ -1,30 +1,29 @@
 import { weddingDate } from "../lib/calendar";
+import { Heart } from "./ui";
 
-const DOW = ["D", "S", "T", "Q", "Q", "S", "S"];
-
+/** Faixa da semana com coração no dia (ref. 2). */
 export default function Calendar() {
-  // Usa o fuso de Brasília para não "pular" o dia em outros fusos
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(weddingDate).split("-").map(Number);
-  const [y, m, day] = parts;
-  const first = new Date(y, m - 1, 1).getDay();
-  const days = new Date(y, m, 0).getDate();
-  const _mn = new Date(y, m - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
-  const monthName = _mn.charAt(0).toUpperCase() + _mn.slice(1);
-  const cells = [...Array(first).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)];
+  const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" })
+    .format(weddingDate).split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  const monday = new Date(date);
+  monday.setDate(d - ((date.getDay() + 6) % 7));
+  const days = Array.from({ length: 7 }, (_, i) => new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
+  const mes = date.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
 
   return (
-    <div className="calendar">
-      <div className="month">{monthName}</div>
-      <div className="grid">
-        {DOW.map((d, i) => <div key={i} className="dow">{d}</div>)}
-        {cells.map((d, i) =>
-          d === day ? (
-            <div key={i} className="d on" aria-label={`Dia ${d}: nosso casamento`}>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 5.6 3.3C14 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
-              <em>{d}</em>
+    <div className="week" aria-label={`Semana do casamento, ${mes}`}>
+      <p className="week-month">{mes}</p>
+      <div className="week-days">
+        {days.map((x) => {
+          const on = x.getDate() === d && x.getMonth() === m - 1;
+          return (
+            <div key={x.toISOString()} className={`wd ${on ? "on" : ""}`}>
+              <span className="dow">{x.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "")}</span>
+              <span className="n">{on ? <><Heart size={46} /><b>{x.getDate()}</b></> : x.getDate()}</span>
             </div>
-          ) : <div key={i} className="d">{d ?? ""}</div>
-        )}
+          );
+        })}
       </div>
     </div>
   );

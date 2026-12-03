@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { gifts, type Gift } from "../config/gifts";
-import { Reveal } from "../components/ui";
+import { Reveal, Title } from "../components/ui";
 import GiftSheet from "../components/GiftSheet";
 import { brl } from "../lib/calendar";
 
@@ -23,7 +23,7 @@ export default function GiftsSection() {
     <section id="presentes" className="sec light tex-light">
       <div className="wrap">
         <Reveal className="narrow" >
-          <h2 className="title">Lista de presentes</h2>
+          <Title>Lista de presentes</Title>
           <p className="sub" style={{ marginTop: 22, marginInline: "auto", maxWidth: 640 }}>
             Sua presença é o nosso maior presente. Se quiser nos presentear, escolha uma opção abaixo: pelo <b>Pix</b> o valor chega integralmente para nós; no <b>cartão</b> é possível parcelar.
           </p>
