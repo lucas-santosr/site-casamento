@@ -14,7 +14,7 @@ export default function Calendar() {
   return (
     <div className="week" aria-label={`Semana do casamento, ${mes}`}>
       <p className="week-month">{mes}</p>
-      <div className="week-days">
+      <div className="week-days" data-anim="stagger">
         {days.map((x) => {
           const on = x.getDate() === d && x.getMonth() === m - 1;
           return (

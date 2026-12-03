@@ -16,9 +16,9 @@ export default function Countdown() {
     [Math.floor(diff / 1e3) % 60, "seg"],
   ] as const;
   return (
-    <div className="countdown" role="timer" aria-label="Contagem regressiva">
+    <div className="countdown" role="timer" aria-label="Contagem regressiva" data-anim="stagger">
       {parts.map(([v, l]) => (
-        <div key={l}><b>{String(v).padStart(2, "0")}</b><span>{l}</span></div>
+        <div key={l}><b key={v}>{String(v).padStart(2, "0")}</b><span>{l}</span></div>
       ))}
     </div>
   );

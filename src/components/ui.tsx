@@ -1,16 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
-export function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inView, set] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (set(true), io.disconnect()), { threshold: 0.12 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <div ref={ref} className={`reveal ${inView ? "in" : ""} ${className}`}>{children}</div>;
+export type Anim = "up" | "fade" | "stagger" | "scale" | "drop" | "stamp" | "arch" | "heart" | "title";
+/** Marca um bloco para animar ao entrar na tela (motor em lib/motion.ts). */
+export function Reveal({ children, className = "", anim = "up" }: { children: ReactNode; className?: string; anim?: Anim }) {
+  return <div data-anim={anim} className={className}>{children}</div>;
 }
 
 /** Monograma: /img/monograma.png, com fallback em script. */
@@ -27,7 +20,7 @@ export function Monogram({ text, height = 40 }: { text: string; height?: number 
 export function Title({ children, as: Tag = "h2" }: { children: string; as?: "h1" | "h2" }) {
   const words = children.split(" ");
   return (
-    <Tag className="title" aria-label={children}>
+    <Tag className="title" aria-label={children} data-anim="title">
       {words.map((w, i) => (
         <span key={i} className="title-word" aria-hidden>
           {w.length > 2 ? <><span className="cap">{w[0].toUpperCase()}</span>{w.slice(1)}</> : w}

@@ -16,7 +16,7 @@ export default function StoryLine({ items }: { items: { titulo: string; texto: s
       </svg>
       {items.map((h, i) => (
         <div key={h.titulo} className={`sl-item ${i % 2 ? "right" : "left"}`}>
-          <span className="sl-heart"><Heart size={18} /></span>
+          <span className="sl-heart" data-anim="heart"><Heart size={18} /></span>
           <Reveal className="sl-text">
             <span className="sl-n">{String(i + 1).padStart(2, "0")}</span>
             <h3>{h.titulo}</h3>

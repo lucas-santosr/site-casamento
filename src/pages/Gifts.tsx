@@ -34,7 +34,7 @@ export default function GiftsSection() {
           {cats.map((c) => <button key={c} className="chip" aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>)}
           <button className="chip" onClick={() => setSort(sort === "asc" ? "desc" : "asc")}>{sort === "asc" ? "Menor valor ↑" : "Maior valor ↓"}</button>
         </div>
-        <div className="gifts">
+        <div className="gifts" data-anim="stagger" key={cat + sort}>
           {[...list, LIVRE].map((g) => (
             <article className="gift" key={g.id}>
               <div className="img" style={g.imagem ? { backgroundImage: `url(${g.imagem})` } : undefined}>{!g.imagem && icon}</div>

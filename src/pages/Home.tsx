@@ -25,8 +25,10 @@ export default function Home() {
     <>
       {/* HERO — protótipo da Iara */}
       <header id="inicio" className="hero tex-dark">
-        <p className="script">Save the Date</p>
-        <h1 className="names">{w.noivo}<span className="amp">&</span>{w.noiva}</h1>
+        <div className="hero-text">
+          <p className="script">Save the Date</p>
+          <h1 className="names">{w.noivo}<span className="amp">&</span>{w.noiva}</h1>
+        </div>
         <img className="church" src={w.cerimonia.desenho} alt={`Desenho da ${w.cerimonia.local}`} />
       </header>
 
@@ -51,7 +53,7 @@ export default function Home() {
             <p className="sub" style={{ marginTop: 22 }}>{w.historiaIntro}</p>
           </Reveal>
           <StoryLine items={w.historia} />
-          <div className="polaroids">
+          <div className="polaroids" data-anim="drop">
             {w.galeria.map((g, i) => (
               <figure key={g.src} className="polaroid" style={{ ["--tilt" as string]: `${tilts[i % tilts.length]}deg` }}>
                 <img src={g.src} alt={g.legenda || `Lucas e Iara, foto ${i + 1}`} loading="lazy" />
@@ -66,7 +68,7 @@ export default function Home() {
       <section id="cerimonia" className="sec dark tex-dark torn">
         <Reveal className="wrap">
           <Title>Cerimônia</Title>
-          <img className="church-sm" src={w.cerimonia.desenho} alt="" loading="lazy" />
+          <div className="church-sm-wrap" data-anim="fade"><img className="church-sm" src={w.cerimonia.desenho} alt="" loading="lazy" /></div>
           <p className="place-name">{w.cerimonia.local}</p>
           <p className="addr">{w.cerimonia.endereco[0]}<br />{w.cerimonia.endereco[1]}</p>
           <p className="caps gold">{w.cerimonia.quando}</p>
@@ -79,7 +81,7 @@ export default function Home() {
       <section id="recepcao" className="sec light tex-light torn">
         <Reveal className="wrap">
           <Title>Recepção</Title>
-          <img className="photo-wide torn-photo" src={w.recepcao.foto} alt="Lucas e Iara brindando" loading="lazy" />
+          <div className="photo-wide torn-photo par-frame"><img data-parallax="-0.12" src={w.recepcao.foto} alt="Lucas e Iara brindando" loading="lazy" /></div>
           <p className="place-name">{w.recepcao.local}</p>
           <p className="addr">{w.recepcao.endereco[0]}<br />{w.recepcao.endereco[1]}</p>
           <p className="sub" style={{ fontSize: ".98rem" }}>{w.recepcao.nota}</p>
@@ -92,14 +94,14 @@ export default function Home() {
         <Reveal className="wrap narrow">
           <Title>Dress code</Title>
           <p className="script" style={{ fontSize: "clamp(2.2rem, 9vw, 3rem)" }}>{w.dressCode.titulo}</p>
-          <div className="swatches">{w.dressCode.cores.map((c) => <i key={c} style={{ background: c }} />)}</div>
+          <div className="swatches" data-anim="stagger">{w.dressCode.cores.map((c) => <i key={c} style={{ background: c }} />)}</div>
           {w.dressCode.textos.map((t) => <p key={t} className="sub">{t}</p>)}
         </Reveal>
       </section>
 
       {/* FITA + SELO DE CERA (ref. 3) */}
-      <div className="ribbon" aria-hidden>
-        <div className="seal"><Monogram text={mono} height={52} /></div>
+      <div className="ribbon" aria-hidden data-anim="stamp">
+        <div className="seal"><div className="seal-in"><Monogram text={mono} height={52} /></div></div>
       </div>
 
       <GiftsSection />
@@ -117,7 +119,7 @@ export default function Home() {
       {/* ENCERRAMENTO — foto em arco (ref. 3) */}
       <footer className="sec light tex-light closing">
         <Reveal className="wrap narrow">
-          <img className="arch" src={w.fotoFinal} alt="Lucas e Iara" loading="lazy" />
+          <div className="arch" data-anim="arch"><img src={w.fotoFinal} alt="Lucas e Iara" loading="lazy" /></div>
           <p className="script" style={{ fontSize: "clamp(2.8rem, 11vw, 4rem)", color: "var(--cafe)" }}>Esperamos por você!</p>
           <p className="caps" style={{ color: "var(--muted-light)" }}>{w.noivo} & {w.noiva} · {dataPontos}</p>
         </Reveal>
