@@ -7,7 +7,7 @@ export type Gift = {
   nome: string;
   descricao: string;
   valor: number; // em reais
-  categoria: "Lua de mel" | "Casa" | "Experiências" | "Divertidos";
+  categoria: string;
   imagem?: string; // ex.: "/img/presentes/jantar.jpg"
 };
 

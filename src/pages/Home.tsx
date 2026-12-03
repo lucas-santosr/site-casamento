@@ -1,166 +1,107 @@
-import { Link } from "react-router-dom";
 import { wedding as w } from "../config/wedding";
-import { Ornament, Photo, Reveal, Section, Wave } from "../components/ui";
+import { Reveal } from "../components/ui";
 import Countdown from "../components/Countdown";
 import Calendar from "../components/Calendar";
-import { downloadIcs, googleCalendarUrl, weddingDate } from "../lib/calendar";
+import RsvpSection from "./Rsvp";
+import GiftsSection from "./Gifts";
+import { downloadIcs, googleCalendarUrl } from "../lib/calendar";
 
-const dataCurta = weddingDate.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "America/Sao_Paulo" }).replace(/\//g, " · ");
-const _dl = weddingDate.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" });
-const dataLonga = _dl.charAt(0).toUpperCase() + _dl.slice(1);
-
-function Place({ p }: { p: typeof w.cerimonia }) {
-  return (
-    <div className="card stack">
-      <p className="eyebrow">{p.titulo}</p>
-      <div className="time">{p.horario}</div>
-      <h3>{p.local}</h3>
-      <p style={{ color: "var(--muted)" }}>{p.endereco}</p>
-      <div className="btn-row" style={{ marginTop: 18 }}>
-        <a className="btn" href={p.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>
-        <a className="btn ghost" href={p.wazeUrl} target="_blank" rel="noreferrer">Waze</a>
-      </div>
-    </div>
-  );
-}
+const MapBtns = ({ maps, waze }: { maps: string; waze: string }) => (
+  <div className="btns">
+    <a className="btn solid" href={maps} target="_blank" rel="noreferrer">Google Maps</a>
+    <a className="btn" href={waze} target="_blank" rel="noreferrer">Waze</a>
+  </div>
+);
 
 export default function Home() {
+  const [d, m, y] = ["29", "05", "2027"].map((_, i) =>
+    new Date(w.dataISO).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric" }).split("/")[i]);
+  const dataPontos = `${d} . ${m} . ${y}`;
+
   return (
     <>
-      <header className="hero">
-        <Photo className="bg" src={w.fotos.capa} alt="Foto do casal" />
-        <div className="content">
-          <p className="eyebrow" style={{ color: "#fff", opacity: .85 }}>Vamos nos casar</p>
-          <h1 className="names" style={{ marginTop: 14 }}>
-            {w.noivo}<span className="amp">&</span>{w.noiva}
-          </h1>
-          <p className="date">{dataCurta}</p>
-        </div>
-        <span className="scroll">ROLE ↓</span>
+      {/* HERO */}
+      <header id="inicio" className="hero tex-dark">
+        <p className="script">Save the Date</p>
+        <h1 className="names">{w.noivo}<span className="amp">&</span>{w.noiva}</h1>
+        <img className="church" src={w.cerimonia.desenho} alt={`Desenho da ${w.cerimonia.local}`} />
       </header>
 
-      {/* CONVITE */}
-      <Section>
-        <Reveal className="stack">
-          <p className="eyebrow">Queridos familiares e amigos</p>
-          <h2 className="h-section">Você é nosso convidado</h2>
-          <Ornament />
-          <p className="lead">{w.convite}</p>
-          <p className="serif" style={{ fontSize: "1.3rem", marginTop: 24 }}>{dataLonga}</p>
-          <div style={{ marginTop: 26 }}><Countdown /></div>
-          <div className="btn-row" style={{ marginTop: 30 }}>
-            <Link className="btn" to="/confirmar">Confirmar presença</Link>
+      {/* DATA + CONTAGEM */}
+      <section className="sec dark tex-dark" style={{ paddingTop: 30 }}>
+        <Reveal className="wrap narrow">
+          <p className="bigdate">{dataPontos}</p>
+          <Countdown />
+          <p className="sub" style={{ marginTop: 36 }}>{w.convite}</p>
+          <Calendar />
+          <div className="btns">
+            <a className="btn" href={googleCalendarUrl()} target="_blank" rel="noreferrer">Google Agenda</a>
+            <button className="btn" onClick={downloadIcs}>iPhone / Outlook</button>
           </div>
         </Reveal>
-      </Section>
+      </section>
 
-      {/* HISTÓRIA */}
-      <Wave color="var(--bg-alt)" />
-      <Section id="historia" tone="alt" narrow={false}>
-        <Reveal className="stack">
-          <p className="eyebrow">Como tudo aconteceu</p>
-          <h2 className="h-section">Nossa história</h2>
-          <Ornament />
-        </Reveal>
-        <div className="story">
-          {w.historia.map((h, i) => (
-            <Reveal key={i} className="story-item">
-              <div className="ph"><Photo src={w.fotos.historia[i] ?? ""} alt={h.titulo} /></div>
-              <span className="year">{h.ano}</span>
-              <h3>{h.titulo}</h3>
-              <p>{h.texto}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* CERIMÔNIA E RECEPÇÃO */}
-      <Wave color="var(--dark)" flip={false} />
-      <Section id="cerimonia" tone="dark" narrow={false}>
-        <Reveal className="stack">
-          <p className="eyebrow">Onde celebraremos</p>
-          <h2 className="h-section">Cerimônia & Recepção</h2>
-          <Ornament />
-        </Reveal>
-        <div className="photo-band" style={{ marginTop: 30 }}><Photo src={w.fotos.local} alt="Local do casamento" /></div>
-        <div className="places">
-          <Reveal><Place p={w.cerimonia} /></Reveal>
-          <Reveal><Place p={w.recepcao} /></Reveal>
-        </div>
-      </Section>
-
-      {/* PROGRAMAÇÃO */}
-      <Section id="programacao" tone="dark">
-        <Reveal className="stack">
-          <p className="eyebrow">Programação do dia</p>
-          <h2 className="h-section">Timing</h2>
-          <ul className="timeline">
-            {w.programacao.map((p) => (
-              <li key={p.hora}><span className="t">{p.hora}</span><div><h4>{p.titulo}</h4><p>{p.texto}</p></div></li>
+      {/* NOSSA HISTÓRIA */}
+      <section id="casal" className="sec light tex-light">
+        <div className="wrap">
+          <Reveal>
+            <h2 className="title">Nossa história</h2>
+            <p className="sub" style={{ marginTop: 22 }}>{w.historiaIntro}</p>
+          </Reveal>
+          <div className="story">
+            {w.historia.map((h) => (
+              <Reveal key={h.titulo}><article><h3>{h.titulo}</h3><p>{h.texto}</p></article></Reveal>
             ))}
-          </ul>
-        </Reveal>
-      </Section>
-      <Wave color="var(--dark)" flip />
-
-      {/* CALENDÁRIO */}
-      <Section id="data">
-        <Reveal className="split">
-          <div className="stack">
-            <p className="eyebrow">Save the date</p>
-            <h2 className="h-section">Reserve a data</h2>
-            <Ornament />
-            <p className="lead">{dataLonga}</p>
-            <div className="btn-row" style={{ marginTop: 20 }}>
-              <a className="btn" href={googleCalendarUrl()} target="_blank" rel="noreferrer">Google Agenda</a>
-              <button className="btn ghost" onClick={downloadIcs}>iPhone / Outlook</button>
-            </div>
           </div>
-          <div style={{ marginTop: 30 }}><Calendar /></div>
+          <div className="gallery">
+            {w.galeria.map((src, i) => <img key={src} src={src} alt={`Lucas e Iara, foto ${i + 1}`} loading="lazy" />)}
+          </div>
+        </div>
+      </section>
+
+      {/* CERIMÔNIA */}
+      <section id="cerimonia" className="sec dark tex-dark">
+        <Reveal className="wrap">
+          <h2 className="title">Cerimônia</h2>
+          <img className="church-sm" src={w.cerimonia.desenho} alt="" loading="lazy" />
+          <p className="place-name">{w.cerimonia.local}</p>
+          <p className="addr">{w.cerimonia.endereco[0]}<br />{w.cerimonia.endereco[1]}</p>
+          <p className="caps gold">{w.cerimonia.quando}</p>
+          <p className="sub" style={{ fontSize: ".98rem" }}>{w.cerimonia.nota}</p>
+          <MapBtns maps={w.cerimonia.mapsUrl} waze={w.cerimonia.wazeUrl} />
         </Reveal>
-      </Section>
+      </section>
+
+      {/* RECEPÇÃO */}
+      <section id="recepcao" className="sec light tex-light">
+        <Reveal className="wrap">
+          <h2 className="title">Recepção</h2>
+          <img className="photo-wide" src={w.recepcao.foto} alt="Lucas e Iara brindando" loading="lazy" />
+          <p className="place-name">{w.recepcao.local}</p>
+          <p className="addr">{w.recepcao.endereco[0]}<br />{w.recepcao.endereco[1]}</p>
+          <p className="sub" style={{ fontSize: ".98rem" }}>{w.recepcao.nota}</p>
+          <MapBtns maps={w.recepcao.mapsUrl} waze={w.recepcao.wazeUrl} />
+        </Reveal>
+      </section>
 
       {/* DRESS CODE */}
-      <Wave color="var(--bg-alt)" />
-      <Section id="dresscode" tone="alt">
-        <Reveal className="stack">
-          <p className="eyebrow">Dress code</p>
-          <h2 className="h-section">{w.dressCode.titulo}</h2>
-          <Ornament />
-          <p>{w.dressCode.texto}</p>
-          <div className="swatches" style={{ marginTop: 20 }}>
-            {w.dressCode.cores.map((c) => <i key={c} style={{ background: c }} title={c} />)}
-          </div>
+      <section id="dresscode" className="sec darker tex-dark">
+        <Reveal className="wrap narrow">
+          <h2 className="title">Dress code</h2>
+          <p className="script" style={{ fontSize: "clamp(2.2rem, 9vw, 3rem)" }}>{w.dressCode.titulo}</p>
+          <div className="swatches">{w.dressCode.cores.map((c) => <i key={c} style={{ background: c }} />)}</div>
+          {w.dressCode.textos.map((t) => <p key={t} className="sub">{t}</p>)}
         </Reveal>
-      </Section>
-      <Wave color="var(--bg-alt)" flip />
+      </section>
 
-      {/* CTA PRESENTES */}
-      <Section>
-        <Reveal className="stack">
-          <p className="eyebrow">Lista de presentes</p>
-          <h2 className="h-section">Com carinho</h2>
-          <Ornament />
-          <p>Sua presença é o nosso maior presente. Se quiser nos presentear, preparamos uma lista com opções via Pix ou cartão.</p>
-          <div className="btn-row" style={{ marginTop: 20 }}>
-            <Link className="btn" to="/presentes">Ver presentes</Link>
-            <Link className="btn ghost" to="/informacoes">Informações</Link>
-          </div>
-        </Reveal>
-      </Section>
+      <GiftsSection />
+      <RsvpSection />
 
-      <Footer />
-    </>
-  );
-}
-
-export function Footer() {
-  return (
-    <>
-      <Wave color="var(--dark)" />
-      <footer className="footer dark">
-        <p className="script">Esperamos por você!</p>
-        <p className="eyebrow" style={{ marginTop: 12 }}>{w.noivo} & {w.noiva} · {w.hashtag}</p>
+      <footer className="footer sec darker tex-dark">
+        <div className="wrap">
+          <p className="script">Esperamos por você!</p>
+          <p className="caps" style={{ color: "var(--muted-dark)" }}>{w.noivo} & {w.noiva} · {dataPontos}</p>
+        </div>
       </footer>
     </>
   );

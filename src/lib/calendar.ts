@@ -4,7 +4,7 @@ const start = new Date(wedding.dataISO);
 const end = new Date(start.getTime() + 10 * 60 * 60 * 1000);
 const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const title = `Casamento ${wedding.noivo} & ${wedding.noiva}`;
-const where = `${wedding.cerimonia.local} — ${wedding.cerimonia.endereco}`;
+const where = `${wedding.cerimonia.local} — ${wedding.cerimonia.endereco.join(", ")}`;
 
 export const googleCalendarUrl = () =>
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +

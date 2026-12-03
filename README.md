@@ -3,10 +3,10 @@
 React + Vite (front) · Vercel Functions (`/api`) · Supabase (RSVP e presentes).
 
 ## Editar conteúdo
-- `src/config/wedding.ts`: nomes, data, locais, história, programação, dress code, Pix, FAQ
+- `src/config/wedding.ts`: nomes, data, locais, história, galeria, dress code, Pix
 - `src/config/gifts.ts`: lista de presentes (cotas)
 - `src/styles.css` (topo): paleta de cores
-- `public/img/`: fotos (`capa.jpg`, `historia-1..3.jpg`, `local.jpg`)
+- `public/img/`: `igreja.png`, `monograma.png`, `galeria-1..5.jpg`, `recepcao.jpg` (troque pelos originais mantendo os nomes)
 
 ## Rodar local
     npm install && npm run dev

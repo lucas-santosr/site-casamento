@@ -1,14 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
 import { wedding as w } from "../config/wedding";
-import { Ornament } from "../components/ui";
+import { Reveal } from "../components/ui";
 import { saveRsvp } from "../lib/supabase";
-import { Footer } from "./Home";
 
 const MAX_ACOMP = 4;
 const prazo = new Date(w.rsvpAte + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
 
-export default function Rsvp() {
+export default function RsvpSection() {
   const [vai, setVai] = useState<boolean | null>(null);
   const [qtd, setQtd] = useState(0);
   const [acomp, setAcomp] = useState<string[]>([]);
@@ -42,7 +40,7 @@ export default function Rsvp() {
       if (where === "fallback") {
         // Sem banco configurado: envia pelo WhatsApp do contato
         const txt = `Confirmação de presença\nNome: ${nome}\nVai: ${vai ? "Sim" : "Não"}\nAcompanhantes: ${data.acompanhantes.join(", ") || "-"}\nRestrições: ${data.restricoes || "-"}\nMensagem: ${data.mensagem || "-"}`;
-        window.open(`https://wa.me/${w.informacoes.contato.whatsapp}?text=${encodeURIComponent(txt)}`, "_blank");
+        window.open(`https://wa.me/${w.whatsappContato}?text=${encodeURIComponent(txt)}`, "_blank");
       }
       setStatus("done");
     } catch {
@@ -51,34 +49,21 @@ export default function Rsvp() {
     }
   }
 
-  if (status === "done")
-    return (
-      <>
-        <section className="section"><div className="container narrow stack">
-          <h1 className="h-section">{vai ? "Até lá!" : "Sentiremos sua falta"}</h1>
-          <Ornament />
-          <p className="lead">{vai ? "Sua presença está confirmada. Mal podemos esperar para celebrar com você." : "Obrigado por nos avisar. Você estará em nossos corações nesse dia."}</p>
-          <div className="btn-row" style={{ marginTop: 24 }}>
-            <Link className="btn" to="/presentes">Lista de presentes</Link>
-            <Link className="btn ghost" to="/">Voltar ao início</Link>
-          </div>
-        </div></section>
-        <Footer />
-      </>
-    );
-
   return (
-    <>
-      <div className="page-head container narrow stack">
-        <p className="eyebrow">RSVP</p>
-        <h1 className="h-section">Confirme sua presença</h1>
-        <Ornament />
-        <p>Pedimos, por gentileza, que confirme até <b>{prazo}</b>.</p>
-      </div>
-      <section className="container narrow" style={{ paddingBottom: 64 }}>
-        <form className="form" onSubmit={onSubmit} noValidate>
+    <section id="confirmacao" className="sec dark tex-dark">
+      <Reveal className="wrap narrow">
+        <h2 className="title">Confirmação</h2>
+        {status === "done" ? (
+          <>
+            <p className="script" style={{ fontSize: "2.8rem" }}>{vai ? "Até lá!" : "Sentiremos sua falta"}</p>
+            <p className="sub">{vai ? "Sua presença está confirmada. Mal podemos esperar para celebrar com você." : "Obrigado por nos avisar. Você estará em nossos corações nesse dia."}</p>
+          </>
+        ) : (
+          <>
+            <p className="sub">Pedimos, por gentileza, que confirme sua presença até <b style={{ color: "var(--marfim)" }}>{prazo}</b>.</p>
+            <form className="form" onSubmit={onSubmit} noValidate>
           <div className="field"><label htmlFor="nome">Nome completo</label><input id="nome" name="nome" className="input" autoComplete="name" required /></div>
-          <div className="field"><label htmlFor="tel">WhatsApp</label><input id="tel" name="telefone" className="input" inputMode="tel" autoComplete="tel" placeholder="(84) 9 9999-9999" required /></div>
+          <div className="field"><label htmlFor="tel">WhatsApp</label><input id="tel" name="telefone" className="input" inputMode="tel" autoComplete="tel" placeholder="(85) 9 9999-9999" required /></div>
           <div className="field"><label htmlFor="email">E-mail (opcional)</label><input id="email" name="email" type="email" className="input" autoComplete="email" /></div>
 
           <div className="field">
@@ -111,10 +96,11 @@ export default function Rsvp() {
 
           <div className="field"><label htmlFor="msg">Recado para os noivos</label><textarea id="msg" name="mensagem" className="input" /></div>
           {err && <p className="error" role="alert">{err}</p>}
-          <button className="btn block" disabled={status === "sending"}>{status === "sending" ? "Enviando..." : "Enviar confirmação"}</button>
-        </form>
-      </section>
-      <Footer />
-    </>
+          <button className="btn solid block" disabled={status === "sending"}>{status === "sending" ? "Enviando..." : "Enviar confirmação"}</button>
+            </form>
+          </>
+        )}
+      </Reveal>
+    </section>
   );
 }
